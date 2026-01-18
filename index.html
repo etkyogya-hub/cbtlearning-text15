@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CBT Learning — Rationale Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background: #000;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  padding: 20px;
+}
+.container {
+  max-width: 480px;
+  margin: auto;
+}
+h1 {
+  font-size: 20px;
+  text-align: center;
+}
+.card {
+  border: 1px solid #333;
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 8px;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+.option {
+  border: 1px solid #444;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.option:hover {
+  background: #111;
+}
+.hidden {
+  display: none;
+}
+.rationale {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cta {
+  border: 1px dashed #888;
+  padding: 12px;
+  margin-top: 16px;
+  text-align: center;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>CBT — Rationale Generator</h1>
+
+  <div class="card" id="questionBox">
+    <b>Soal:</b><br>
+    Jika semua A adalah B, dan semua B adalah C, maka…
+    <div class="option" onclick="answer('A')">A. Semua A adalah C</div>
+    <div class="option" onclick="answer('B')">B. Semua C adalah A</div>
+    <div class="option" onclick="answer('C')">C. Sebagian A bukan C</div>
+    <div class="option" onclick="answer('D')">D. Tidak dapat disimpulkan</div>
+  </div>
+
+  <div class="card hidden" id="rationaleBox">
+    <div class="rationale" id="rationaleText"></div>
+    <div class="cta">
+      🔓 Laporan lengkap analisismu ada di bio.<br>
+      Versi full = 7 tahap lengkap + diagnosis pola pikir
+    </div>
+  </div>
+
+</div>
+
+<script>
+function answer(choice) {
+  const correct = "A";
+  let summary = "";
+
+  summary += "<b>Domain & Bahasa Soal</b><br>";
+  summary += "Soal ini berada dalam domain logika deduktif formal.<br><br>";
+
+  summary += "<b>Inti Kompetensi</b><br>";
+  summary += "Soal ini menguji konsistensi implikasi, bukan hafalan.<br><br>";
+
+  summary += "<b>Penalaran Peserta</b><br>";
+  if(choice === "B") {
+    summary += "Kamu mengasumsikan hubungan dua arah, padahal implikasi hanya satu arah.<br><br>";
+  } else if(choice === "C") {
+    summary += "Kamu terjebak oleh pengecualian tanpa dasar logis eksplisit.<br><br>";
+  } else if(choice === "D") {
+    summary += "Kamu meragukan kesimpulan meskipun struktur logikanya sudah lengkap.<br><br>";
+  } else {
+    summary += "Kamu mengikuti struktur implikasi secara konsisten.<br><br>";
+  }
+
+  summary += "<b>Analisa Opsi Jawaban</b><br>";
+  summary += "Setiap opsi dirancang untuk memancing kesalahan umum dalam berpikir deduktif.<br><br>";
+
+  summary += "<b>Audit Meta Reasoning</b><br>";
+  summary += "Pola berpikirmu menunjukkan kecenderungan ";
+  summary += (choice === correct) ? "konsistensi struktural." : "overthinking / asumsi tambahan.";
+  summary += "<br><br>";
+
+  summary += "<b>Kalibrasi Keyakinan</b><br>";
+  summary += "Akurasi dan keyakinanmu perlu disejajarkan melalui latihan reflektif.<br><br>";
+
+  summary += "<b>Insight Kunci</b><br>";
+  summary += "Jika relasi bersifat transitif, maka kesimpulan harus mengikuti jalur implikasinya.";
+
+  document.getElementById("rationaleText").innerHTML = summary;
+  document.getElementById("rationaleBox").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
